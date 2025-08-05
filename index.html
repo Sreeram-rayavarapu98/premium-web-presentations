@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Community Living - Premium Experience</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Revolutionary community living app with advanced features">
+    <meta name="theme-color" content="#0B1426">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Community Living">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkNvbW11bml0eSBMaXZpbmcgLSBQcmVtaXVtIEV4cGVyaWVuY2UiLAogICJzaG9ydF9uYW1lIjogIkNvbW11bml0eSBMaXZpbmciLAogICJkZXNjcmlwdGlvbiI6ICJSZXZvbHV0aW9uYXJ5IGNvbW11bml0eSBsaXZpbmcgYXBwIHdpdGggYWR2YW5jZWQgZmVhdHVyZXMiLAogICJzdGFydF91cmwiOiAiLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzBCMTQyNiIsCiAgInRoZW1lX2NvbG9yIjogIiMwMEQ0RkYiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdC1wcmltYXJ5IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTVRreUlpQm9aV2xuYUhROUlqRTVNaUlnZG1sbGQwSnZlRDBpTUNBd0lERTVNaUF4T1RJaUlHWnBiR3c5SWlNd01FUTBSa1lpSUhodGJHNXpQU0pvZEhSd09pOHZkM2QzTG5jekxtOXlaeTh5TURBd0wzTjJaeUkrUEhKbFkzUWdlRDBpTkRnaUlIazlJalE0SWlCM2FXUjBhRDBpT1RZaUlHaGxhV2RvZEQwaU9UWWlJSEo0UFNJeE1pSWdabWxzYkQwaUkwQkdSa1ptSWk4K1BHTnBjbU5zWlNCamVEMGlPVFlpSUdONVBTSTVOaUlnY2owaTJWSWlJR1pwYkd3OUlpTTJOVGN5T0VFaUx6NDhMM04yWno0PSSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnZG1sbGQwSnZlRDBpTUNBd0lEVXhNaUExTVRJaUlHWnBiR3c5SWlNd01FUTBSa1lpSUhodGJHNXpQU0pvZEhSd09pOHZkM2QzTG5jekxtOXlaeTh5TURBd0wzTjJaeUkrUEhKbFkzUWdlRDBpTVRJNElpQjVQU0l4TWpnaUlIZHBaSFJvUFNJeU5UWWlJR2hsYVdkb2REMGlNalUySWlCeWVEMGlNekFpSUdacGJHdzlJaU5CVGtKR1pqWWlMejQ4WTJseVkyeGxJR040UFNJeU5UWWlJR041UFNJeU5UWWlJSEk5SWpZeElpQm1hV3hzUFNJak5qVTNNamdGSWk4K1BDOXpkbWMrIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="app.js" as="script">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Prevent FOUC -->
+    <style>
+        body { visibility: hidden; }
+        body.loaded { visibility: visible; }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>Loading Premium Experience...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Install PWA Prompt -->
+    <div id="install-prompt" class="install-prompt hidden">
+        <div class="install-content">
+            <i class="fas fa-download"></i>
+            <h3>Install App</h3>
+            <p>Get the full experience by installing this app</p>
+            <div class="install-buttons">
+                <button class="btn btn--primary" id="install-btn">Install</button>
+                <button class="btn btn--outline" id="dismiss-install">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Selector -->
+    <div class="theme-selector">
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-palette"></i>
+        </button>
+        <div class="theme-options hidden" id="theme-options">
+            <div class="theme-option active" data-theme="dark-glass">
+                <div class="theme-preview dark-glass-preview"></div>
+                <span>Dark Glass</span>
+            </div>
+            <div class="theme-option" data-theme="neumorphism">
+                <div class="theme-preview neumorphism-preview"></div>
+                <span>Neumorphism</span>
+            </div>
+            <div class="theme-option" data-theme="vibrant">
+                <div class="theme-preview vibrant-preview"></div>
+                <span>Vibrant</span>
+            </div>
+            <div class="theme-option" data-theme="minimal-dark">
+                <div class="theme-preview minimal-preview"></div>
+                <span>Minimal Dark</span>
+            </div>
+            <div class="theme-option" data-theme="corporate">
+                <div class="theme-preview corporate-preview"></div>
+                <span>Corporate</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Presentation Container -->
+    <div class="presentation-container" id="main-content">
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+            <div class="progress-glow"></div>
+        </div>
+
+        <!-- Slide Container -->
+        <div class="slides-wrapper">
+            <!-- Dynamic Slides will be generated by JavaScript -->
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn prev-btn" id="prevBtn" aria-label="Previous slide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="nav-btn next-btn" id="nextBtn" aria-label="Next slide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button class="control-btn" id="play-pause-btn" title="Play/Pause auto-advance">
+                <i class="fas fa-pause"></i>
+            </button>
+            <button class="control-btn" id="fullscreen-btn" title="Toggle fullscreen">
+                <i class="fas fa-expand"></i>
+            </button>
+            <button class="control-btn" id="share-btn" title="Share presentation">
+                <i class="fas fa-share"></i>
+            </button>
+        </div>
+
+        <!-- Slide Indicators -->
+        <div class="slide-indicators" id="slide-indicators">
+            <!-- Dynamic indicators will be generated by JavaScript -->
+        </div>
+
+        <!-- Slide Counter -->
+        <div class="slide-counter">
+            <span class="current-slide">1</span> / <span class="total-slides">11</span>
+        </div>
+    </div>
+
+    <!-- Particle System -->
+    <div class="particle-container" id="particle-container"></div>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div class="keyboard-help hidden" id="keyboard-help">
+        <h3>Keyboard Shortcuts</h3>
+        <div class="shortcuts">
+            <div class="shortcut"><kbd>←</kbd><span>Previous slide</span></div>
+            <div class="shortcut"><kbd>→</kbd><span>Next slide</span></div>
+            <div class="shortcut"><kbd>Space</kbd><span>Pause/Resume</span></div>
+            <div class="shortcut"><kbd>F</kbd><span>Fullscreen</span></div>
+            <div class="shortcut"><kbd>T</kbd><span>Toggle theme</span></div>
+            <div class="shortcut"><kbd>?</kbd><span>Show help</span></div>
+        </div>
+        <button class="btn btn--outline" onclick="document.getElementById('keyboard-help').classList.add('hidden')">Close</button>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal hidden" id="share-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Share Presentation</h3>
+                <button class="modal-close" id="close-share-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="share-options">
+                    <button class="share-option" id="copy-link">
+                        <i class="fas fa-link"></i>
+                        <span>Copy Link</span>
+                    </button>
+                    <button class="share-option" id="share-twitter">
+                        <i class="fab fa-twitter"></i>
+                        <span>Twitter</span>
+                    </button>
+                    <button class="share-option" id="share-linkedin">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </button>
+                    <button class="share-option" id="share-email">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skip to Content Link -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('data:application/javascript;base64,Y29uc3QgQ0FDSEVfTkFNRSA9ICdjb21tdW5pdHktbGl2aW5nLXYxJzsKY29uc3QgdXJsc1RvQ2FjaGUgPSBbCiAgJy8nLAogICcvaW5kZXguaHRtbCcsCiAgJy9zdHlsZS5jc3MnLAogICcvYXBwLmpzJywKICAnaHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbS9hamF4L2xpYnMvZm9udC1hd2Vzb21lLzYuMC4wL2Nzcy9hbGwubWluLmNzcycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEVfTkFNRSkKICAgICAgLnRoZW4oZnVuY3Rpb24oY2FjaGUpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKHVybHNUb0NhY2hlKTsKICAgICAgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbihldmVudCkgewogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QpCiAgICAgIC50aGVuKGZ1bmN0aW9uKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlKSB7CiAgICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgICAgfQogICAgICAgIHJldHVybiBmZXRjaChldmVudC5yZXF1ZXN0KTsKICAgICAgfSkKICApOwp9KTs=')
+                .then(function(registration) {
+                    console.log('ServiceWorker registration successful');
+                }, function(err) {
+                    console.log('ServiceWorker registration failed');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
